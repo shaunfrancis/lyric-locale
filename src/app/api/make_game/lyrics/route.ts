@@ -37,8 +37,9 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
 
         //download song lyrics
         let fullLyrics = await geniusSong.lyrics();
+        fullLyrics = fullLyrics.replace(/^.*\n/, ""); //remove the first line of the string which contains contributor information
         fullLyrics = fullLyrics.replace(/\[.*\]\n/g, ""); //remove [Verse/Chorus] labels
-        
+
         const verses = fullLyrics.split("\n\n");
         
         //want more than 4 lines, max of 10, empty lines not included
