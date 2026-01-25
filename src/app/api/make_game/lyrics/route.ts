@@ -38,6 +38,7 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         //download song lyrics
         let fullLyrics = await geniusSong.lyrics();
         fullLyrics = fullLyrics.replace(/^.*\n/, ""); //remove the first line of the string which contains contributor information
+        fullLyrics = fullLyrics.replace(/^\n[^\n]*… Read More/, ""); //remove line with song information which is not always present
         fullLyrics = fullLyrics.replace(/\[.*\]\n/g, ""); //remove [Verse/Chorus] labels
 
         const verses = fullLyrics.split("\n\n");
