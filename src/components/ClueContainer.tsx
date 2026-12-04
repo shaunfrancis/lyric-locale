@@ -3,7 +3,7 @@
 import styles from '../app/page.module.css';
 import Clue from '@/types/Clue';
 import Song from '@/types/Song';
-import { MutableRefObject } from 'react';
+import { JSX, MutableRefObject } from 'react';
 import { EnglishLanguage } from '@/constants/Languages';
 import Language from '@/types/Language';
 
