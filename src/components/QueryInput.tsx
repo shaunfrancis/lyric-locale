@@ -19,7 +19,7 @@ export default function QueryInput(
     } 
 ){
 
-    let awaitingSearchTimeout : MutableRefObject<NodeJS.Timeout | undefined> = useRef();
+    let awaitingSearchTimeout : MutableRefObject<NodeJS.Timeout | undefined> = useRef(undefined);
     let awaitingQuery : MutableRefObject<string> = useRef("");
 
     const search = async (query : string) => {
