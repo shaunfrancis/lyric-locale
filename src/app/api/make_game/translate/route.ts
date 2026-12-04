@@ -6,7 +6,7 @@ import Language from '@/types/Language';
 import { Languages } from '@/constants/Languages';
 import { NextRequest, NextResponse } from 'next/server';
 import rejectSong from '@/lib/rejectSong';
-import authenticate from '@/lib/authenticate';
+// import authenticate from '@/lib/authenticate';
 
 const shuffle = <T>(arr : Array<T>) : Array<T> => {
     return arr.map( value => { return { value: value, magnitude: Math.random() } } )
@@ -16,7 +16,7 @@ const shuffle = <T>(arr : Array<T>) : Array<T> => {
 
 let prevFirstClueCode : string; //avoid first clue being same language as yesterday
 export async function POST(request: NextRequest) : Promise<NextResponse> {
-    if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
+    // if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
     
     const {song, lyrics} = await request.json();
 

@@ -16,15 +16,24 @@
     "fast-levenshtein": "^3.0.0",
     "genius-lyrics": "file:node-genius-lyrics/genius-lyrics-4.4.7.tgz",
     "next": "^16.2.2",
-    "react": "^18",
-    "react-dom": "^18",
+    "puppeteer": "^26.0.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "request": "^2.88.2",
     "undici": "^5.28.4"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5"
+  },
+  "overrides": {
+    "clone-deep": "^4.0.1",
+    "merge-deep": {
+      "clone-deep": "^4.0.1"
+    }
   }
 }

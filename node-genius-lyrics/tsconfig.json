@@ -1,0 +1,35 @@
+{
+    "compilerOptions": {
+        "target": "esnext",
+        // "module": "esm",
+        "declaration": true,
+        "outDir": "./dist",
+        "rootDir": "./lib",
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "strictFunctionTypes": true,
+        "strictPropertyInitialization": true,
+        "noUncheckedIndexedAccess": true,
+        "noImplicitThis": true,
+        "alwaysStrict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "module": "NodeNext",
+        "moduleResolution": "nodenext"
+        // "resolveJsonModule": true
+    },
+    "include": ["lib"],
+    "typedocOptions": {
+        "name": "Genius-Lyrics Documentation",
+        "entryPoints": ["./lib/index.ts"],
+        "out": "./docs",
+        "json": "./docs/docs.json",
+        "excludeExternals": true
+    }
+}

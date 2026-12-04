@@ -4,11 +4,10 @@ import explicitText from '@/lib/explicitText';
 import clean from '@/lib/clean';
 import rejectSong from '@/lib/rejectSong';
 import { NextRequest, NextResponse } from 'next/server';
-import authenticate from '@/lib/authenticate';
+// import authenticate from '@/lib/authenticate';
 
 export async function POST(request: NextRequest) : Promise<NextResponse> {
-
-    if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
+    // if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
 
     const song = await request.json();
 
@@ -37,6 +36,7 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
 
         //download song lyrics
         let fullLyrics = await geniusSong.lyrics();
+        
         fullLyrics = fullLyrics.replace(/^.*\n/, ""); //remove the first line of the string which contains contributor information
         fullLyrics = fullLyrics.replace(/^\n[^\n]*… Read More/, ""); //remove line with song information which is not always present
         fullLyrics = fullLyrics.replace(/\[.*\]\n/g, ""); //remove [Verse/Chorus] labels
@@ -65,5 +65,5 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
 
         return NextResponse.json( { lyrics: lyrics }, {status: 200} );
     }
-    catch(err){ return NextResponse.json( {error : err}, {status: 500} ) }
+    catch(err){ console.log(err); return NextResponse.json( {error : err}, {status: 500} ) }
 }

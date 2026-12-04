@@ -1,10 +1,10 @@
 export const dynamic = "force-dynamic";
 
-import authenticate from '@/lib/authenticate';
+// import authenticate from '@/lib/authenticate';
 import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(request: NextRequest) : Promise<NextResponse> {
-    if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
+    // if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
 
     const { song, lyrics, clues } = await request.json();
 
