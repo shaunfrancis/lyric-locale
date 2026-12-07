@@ -25,8 +25,17 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         await slack.chat.postMessage({ channel: '#lyriclocale', text: 'Translation API called.' });
 
         const translate = new GoogleTranslate.Translate({key: process.env.GOOGLE_TOKEN});
-        const langs : Language[] = shuffle(Languages.filter(l => l.difficulty == 1 && l.code != prevFirstClueCode)).slice(0,1);
-        langs.push(...shuffle(Languages.filter(l => !l.difficulty)).slice(0,5));
+
+        const langs: Language[] = [];
+        for(let i = 1; i <= 6; i++){
+            const shuffledLanguages = shuffle(Languages.filter(l => {
+                const uniqueFirst = (i === 1 && l.code !== prevFirstClueCode) || (i !== 1 && l.difficulty !== 1);
+                const unique = !langs.find(lang => lang.code === l.code);
+                const uniqueGroup = !("group" in l && langs.find(lang => "group" in lang && lang.group === l.group));
+                return uniqueFirst && unique && uniqueGroup;
+            }));
+            langs.push(shuffledLanguages[0]);
+        }
 
         prevFirstClueCode = langs[0].code;
         
@@ -35,7 +44,7 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         for(let index = 0; index < langs.length; index++){
             const translatedLyrics = await translate.translate(lyrics, langs[index].code);
 
-            if(translatedLyrics[1].data.translations[0].detectedSourceLanguage != "en") return rejectSong(song, 3);
+            if(translatedLyrics[1].data.translations[0].detectedSourceLanguage !== "en") return rejectSong(song, 3);
 
             const clue = [index+1, langs[index].code, translatedLyrics[0]];
             clues.push(clue);

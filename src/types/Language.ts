@@ -5,5 +5,6 @@ export default interface Language{
     localName: string,
     ratio: number,
     squareSrc?: string,
-    difficulty?: number
+    difficulty?: number,
+    group?: string
 }

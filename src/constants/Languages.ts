@@ -11,6 +11,16 @@ const Languages : Language[] = [
         difficulty: 1
     },
     {
+        code: "bs",
+        flag: "🇧🇦",
+        enName: "Bosnian",
+        localName: "Bosanski",
+        ratio: 1 / 2,
+        squareSrc: "bs-sq",
+        difficulty: 1,
+        group: "serbo-croatian"
+    },
+    {
         code: "cs",
         flag: "🇨🇿",
         enName: "Czech",
@@ -34,7 +44,8 @@ const Languages : Language[] = [
         enName: "Danish",
         localName: "Dansk",
         ratio: 28 / 37,
-        squareSrc: "da-sq"
+        squareSrc: "da-sq",
+        group: "north-germanic"
     },
     {
         code: "de",
@@ -93,6 +104,16 @@ const Languages : Language[] = [
         difficulty: 1
     },
     {
+        code: "hr",
+        flag: "🇭🇷",
+        enName: "Croatian",
+        localName: "Hrvatski",
+        ratio: 1 / 2,
+        squareSrc: "hr-sq",
+        difficulty: 1,
+        group: "serbo-croatian"
+    },
+    {
         code: "hu",
         flag: "🇭🇺",
         enName: "Hungarian",
@@ -106,7 +127,8 @@ const Languages : Language[] = [
         enName: "Icelandic",
         localName: "Íslenska",
         ratio: 18 / 25,
-        squareSrc: "is-sq"
+        squareSrc: "is-sq",
+        difficulty: 1
     },
     {
         code: "it",
@@ -114,6 +136,13 @@ const Languages : Language[] = [
         enName: "Italian",
         localName: "Italiano",
         ratio: 2 / 3
+    },
+    {
+        code: "la",
+        flag: "🇻🇦",
+        enName: "Latin",
+        localName: "Lingua Latina",
+        ratio: 1
     },
     {
         code: "lb",
@@ -160,7 +189,8 @@ const Languages : Language[] = [
         enName: "Norwegian",
         localName: "Norsk",
         ratio: 8 / 11,
-        squareSrc: "no-sq"
+        squareSrc: "no-sq",
+        group: "north-germanic"
     },
     {
         code: "pl",
@@ -210,7 +240,8 @@ const Languages : Language[] = [
         enName: "Swedish",
         localName: "Svenska",
         ratio: 5 / 8,
-        squareSrc: "sv-sq"
+        squareSrc: "sv-sq",
+        group: "north-germanic"
     },
     {
         code: "tr",
