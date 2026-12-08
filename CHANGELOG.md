@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.1 - 2026-12-08
+- Re-enable API auth
+
 ## 1.1 - 2026-12-07
 - Add Bosnian, Croatian and Latin
 - Set Icelandic to `difficulty: 1`

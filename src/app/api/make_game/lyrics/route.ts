@@ -4,10 +4,10 @@ import explicitText from '@/lib/explicitText';
 import clean from '@/lib/clean';
 import rejectSong from '@/lib/rejectSong';
 import { NextRequest, NextResponse } from 'next/server';
-// import authenticate from '@/lib/authenticate';
+import authenticate from '@/lib/authenticate';
 
 export async function POST(request: NextRequest) : Promise<NextResponse> {
-    // if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
+    if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
 
     const song = await request.json();
 
