@@ -34,7 +34,16 @@ export default function ClueContainer(
                     solution && (
                         <div id={styles["solution-container"]}>
                             <img src={solution.thumb} alt={solution.title}/>
-                            <span>{solution.title}</span>
+                            <div>
+                                <span id={styles["solution-title"]}>{solution.title}</span>
+                                {
+                                    solution.youtube_id && (
+                                        <a id={styles["solution-youtube-link"]} href={"https://youtube.com/watch?v=" + solution.youtube_id} target="_blank">
+                                            <img src="/youtube-logo.png" alt="Watch on YouTube" />
+                                        </a>
+                                    )
+                                }
+                            </div>
                         </div>
                     )
                 }

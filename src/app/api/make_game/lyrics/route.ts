@@ -5,6 +5,7 @@ import clean from '@/lib/clean';
 import rejectSong from '@/lib/rejectSong';
 import { NextRequest, NextResponse } from 'next/server';
 import authenticate from '@/lib/authenticate';
+import insertYoutubeId from '@/lib/insertYoutubeId';
 
 export async function POST(request: NextRequest) : Promise<NextResponse> {
     if(!authenticate(request)) return NextResponse.json( {error : "UNAUTHORISED"}, {status: 401} );
@@ -35,7 +36,8 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         const geniusSong = compatibleTitleResult.song;
 
         //download song lyrics
-        let fullLyrics = await geniusSong.lyrics();
+        let fullData = await geniusSong.lyrics();
+        let fullLyrics = fullData.lyrics;
         
         fullLyrics = fullLyrics.replace(/^.*\n/, ""); //remove the first line of the string which contains contributor information
         fullLyrics = fullLyrics.replace(/^\n[^\n]*… Read More/, ""); //remove line with song information which is not always present
@@ -62,6 +64,8 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         }
 
         if( explicitText(lyrics) ) return rejectSong(song, 4);
+
+        if(fullData.youtube) await insertYoutubeId(song.id, fullData.youtube);
 
         return NextResponse.json( { lyrics: lyrics }, {status: 200} );
     }

@@ -4,5 +4,6 @@ export interface Game{
     song_id: number,
     title: string,
     lyrics: string,
-    thumb: string
+    thumb: string,
+    youtube_id?: string | null,
 }

@@ -55,7 +55,7 @@ export class Song {
      * Fetches lyrics of the track.
      * @example const Lyrics = await Song.lyrics(true);
      */
-    async lyrics(removeChorus: boolean = false): Promise<string> {
+    async lyrics(removeChorus: boolean = false): Promise<{lyrics: string, youtube: string | null}> {
         if (!isBoolean(removeChorus)) {
             throw new InvalidTypeError(
                 "removeChorus",
@@ -87,7 +87,14 @@ export class Song {
             throw new NoResultError();
         }
 
-        return removeChorus ? Song.removeChorus(lyrics) : lyrics;
+        let youtubeId = null;
+        const youtubeFrame = document.querySelector('[class^=MusicVideo__Container] iframe');
+        if(youtubeFrame){
+            const matches = youtubeFrame.getAttribute('src')?.match(/embed\/([^\/\?]+)\?/);
+            if(matches && matches[1]) youtubeId = matches[1];
+        }
+
+        return {lyrics: removeChorus ? Song.removeChorus(lyrics) : lyrics, youtube: youtubeId};
     }
 
     /**
