@@ -1,7 +1,8 @@
 # Changelog
 
-## 1.2 - 2026012-09
+## 1.2 - 2026-12-09
 - Add YouTube link
+- Add Vercel analytics
 
 ## 1.1.1 - 2026-12-08
 - Re-enable API auth

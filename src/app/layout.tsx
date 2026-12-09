@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from "@vercel/analytics/next"
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 
@@ -39,6 +40,7 @@ export default function RootLayout({
         <body>
             {children}
         </body>
+        <Analytics />
         <GoogleAnalytics gaId="G-9JQ0TRRZ1C" />
     </html>
   )
