@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) : Promise<NextResponse> {
         const langs: Language[] = [];
         for(let i = 1; i <= 6; i++){
             const shuffledLanguages = shuffle(Languages.filter(l => {
-                const uniqueFirst = (i === 1 && l.code !== prevFirstClueCode) || (i !== 1 && l.difficulty !== 1);
+                const uniqueFirst = (i === 1 && l.code !== prevFirstClueCode && l.difficulty === 1) || (i !== 1 && l.difficulty !== 1);
                 const unique = !langs.find(lang => lang.code === l.code);
                 const uniqueGroup = !("group" in l && langs.find(lang => "group" in lang && lang.group === l.group));
                 return uniqueFirst && unique && uniqueGroup;
